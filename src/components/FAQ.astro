@@ -1,0 +1,149 @@
+---
+---
+<section id="faq" class="section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Frequently Asked Questions</h2>
+            <p>Common questions about eye care and our services.</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-question">
+                    <h3>How often should I get my eyes checked?</h3>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Get an eye exam at least every two years. If you have a specific condition or vision issues, you may need more frequent check-ups.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+                <div class="faq-question">
+                    <h3>How do I know if I need glasses?</h3>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>If you have frequent headaches, eye strain, or trouble seeing clearly up close or at a distance, it's time for an eye exam.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="faq-question">
+                    <h3>What’s the difference between single vision and progressive lenses?</h3>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Single vision lenses correct one distance (near or far), while progressive lenses provide a seamless transition for all distances, eliminating the need for multiple pairs of glasses.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
+                <div class="faq-question">
+                    <h3>What are anti-reflective and blue light lenses?</h3>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Anti-reflective coatings reduce glare for better comfort, while blue light lenses filter harmful blue light from screens, reducing eye strain and improving sleep.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="faq-question">
+                    <h3>How do I clean and take care of my glasses?</h3>
+                    <i class="fas fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Use a microfiber cloth and lens cleaner. Avoid paper towels, as they can scratch the lenses. Visit us regularly for adjustments and maintenance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .faq-item {
+        background: var(--white);
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+    }
+
+    .faq-question {
+        padding: 20px 25px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.3s;
+    }
+
+    .faq-question:hover {
+        background-color: rgba(10, 35, 81, 0.02);
+    }
+
+    .faq-question h3 {
+        font-size: 18px;
+        color: var(--primary-color);
+        margin: 0;
+        padding-right: 20px;
+    }
+
+    .faq-question i {
+        color: var(--accent-color);
+        transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question i {
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        padding: 0 25px;
+    }
+
+    .faq-item.active .faq-answer {
+        padding-bottom: 25px;
+    }
+
+    .faq-answer p {
+        color: var(--text-light);
+        margin: 0;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question') as HTMLElement;
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all others (accordion style)
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    const otherAnswer = otherItem.querySelector('.faq-answer') as HTMLElement;
+                    otherAnswer.style.maxHeight = '0';
+                });
+
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    const answer = item.querySelector('.faq-answer') as HTMLElement;
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+    });
+</script>

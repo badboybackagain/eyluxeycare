@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Eylux Eyecare - Elevate your vision with premium eye testing, designer frames, and sunglasses in Hadapsar, Pune. Book your appointment today!" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+		
+		<!-- AOS Animation CSS -->
+		<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+		
+		<!-- Font Awesome -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	</head>
+	<body>
+		<slot />
+
+		<!-- WhatsApp Float -->
+		<a href="https://wa.me/919960750915" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+			<i class="fab fa-whatsapp"></i>
+		</a>
+
+		<!-- Scripts -->
+		<script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+		
+		<script>
+			// Initialize AOS
+			declare const AOS: any;
+			document.addEventListener('DOMContentLoaded', () => {
+				// We need to wait for AOS to load if using is:inline, or import it.
+				// Since we included it via CDN as regular script, we can target window or check existence.
+				// Better approach for Astro: Import in script tag if possible, or use CDN with is:inline and wait.
+				
+				// Using a small timeout or just running it since it's at end of body usually works.
+				setTimeout(() => {
+					if (typeof AOS !== 'undefined') {
+						AOS.init({
+							once: true,
+							offset: 100,
+							duration: 800,
+							easing: 'ease-out-cubic',
+						});
+					}
+				}, 100);
+			});
+		</script>
+	</body>
+</html>

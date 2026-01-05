@@ -1,25 +1,43 @@
-# Eylux Eyecare Website
+# Astro Starter Kit: Minimal
 
-This is the repository for the Eylux Eyecare website.
+```sh
+npm create astro@latest -- --template minimal
+```
 
-## setup
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-To run this project locally:
+## 🚀 Project Structure
 
-1.  Ensure you have PHP installed.
-2.  Navigate to the project directory:
-    ```bash
-    cd /path/to/eylux
-    ```
-3.  Start a local PHP server:
-    ```bash
-    php -S localhost:8000
-    ```
-4.  Open your browser and visit `http://localhost:8000`.
+Inside of your Astro project, you'll see the following folders and files:
 
-## Features
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-- Fully responsive design.
-- Dark theme header.
-- Sticky WhatsApp chat bubble.
-- Mobile-optimized layout.
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

@@ -1,0 +1,111 @@
+---
+---
+<section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-text-container">
+        <div class="hero-text-1">See Beyond the Blur</div>
+        <div class="hero-text-2">Experience True Clarity</div>
+        <div class="hero-text-3">at Eylux Eyecare</div>
+    </div>
+    <div class="container">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+
+        </div>
+    </div>
+</section>
+
+<script>
+    // GSAP ScrollTrigger Animation for Hero
+    // Note: We need to ensure GSAP and ScrollTrigger are loaded.
+    // They are loaded in Layout via CDN, so they should be available on window.
+    // We can also import them if we `npm install gsap` (which we did), but if using CDN in layout,
+    // we should use the window object or import from package. Mixing CDN and npm imports can be tricky,
+    // but since I installed them, I will try to use the npm package for type safety and bundling if possible.
+    // However, the Layout uses CDN for simplicity of migration.
+    // Let's stick to the script logic provided, adapted for Astro.
+    
+    // Actually, I installed `gsap` via npm. It's better to import them here.
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    
+    gsap.registerPlugin(ScrollTrigger);
+
+    function initHeroAnimation() {
+        const heroSection = document.querySelector('.hero');
+        const heroBg = document.querySelector('.hero-bg');
+        const heroText1 = document.querySelector('.hero-text-1');
+        const heroText2 = document.querySelector('.hero-text-2');
+        const heroText3 = document.querySelector('.hero-text-3');
+        const heroContent = document.querySelector('.hero-content') as HTMLElement;
+
+        if (heroSection && heroBg && heroText1 && heroText2 && heroText3) {
+            // Kill any existing ScrollTriggers to prevent duplicates on potential re-runs
+            ScrollTrigger.getAll().forEach(t => t.kill());
+
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: heroSection,
+                    start: "top top",
+                    end: "+=2000", 
+                    scrub: 1, // Smooth scrubbing
+                    pin: true,
+                    anticipatePin: 1
+                }
+            });
+
+            // Animation Sequence
+            // 1. Blur clears & Text 1 fades out
+            tl.to(heroBg, {
+                filter: "blur(0px)",
+                ease: "none",
+                duration: 1
+            })
+            .to(heroText1, {
+                opacity: 0,
+                duration: 0.5
+            }, "<") 
+
+            // 2. Text 2 fades in
+            .to(heroText2, {
+                opacity: 1,
+                duration: 0.5
+            })
+            .to(heroText2, {
+                opacity: 1,
+                duration: 0.5 
+            })
+
+            // 3. Text 3 reveals 
+            .to(heroText3, {
+                opacity: 1,
+                y: -20, 
+                duration: 0.5
+            })
+            .to(heroText3, {
+                opacity: 1,
+                duration: 0.5 
+            })
+
+            // 4. Fade out all text & Reveal Content
+            .to([heroText2, heroText3], {
+                opacity: 0,
+                duration: 0.5
+            })
+            .to(heroContent, {
+                opacity: 1,
+                duration: 1,
+                onStart: () => {
+                   if (heroContent) heroContent.style.pointerEvents = "all";
+                }
+            });
+        }
+    }
+
+    // Initialize immediately if DOM is ready, or wait
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHeroAnimation);
+    } else {
+        initHeroAnimation();
+    }
+</script>
